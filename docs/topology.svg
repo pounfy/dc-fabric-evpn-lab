@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="960" height="640" fill="#ffffff"/>
+  <text x="480" y="36" text-anchor="middle" font-size="20" font-weight="600" fill="#1f2328">Two spines connect every leaf; VXLAN carries VNI 100 between the leaves</text>
+
+  <!-- spine-leaf links -->
+  <g stroke="#a8a89d" stroke-width="2" fill="none">
+    <line x1="200" y1="150" x2="200" y2="300"/>
+    <line x1="300" y1="150" x2="660" y2="300"/>
+    <line x1="660" y1="150" x2="300" y2="300"/>
+    <line x1="760" y1="150" x2="760" y2="300"/>
+    <!-- leaf-host links -->
+    <line x1="250" y1="380" x2="250" y2="500"/>
+    <line x1="710" y1="380" x2="710" y2="500"/>
+  </g>
+
+  <!-- VXLAN tunnel (logical) -->
+  <line x1="380" y1="340" x2="580" y2="340" stroke="#2f6fd0" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="480" y="326" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">VXLAN VNI 100</text>
+  <text x="480" y="364" text-anchor="middle" font-size="13" fill="#57606a">logical tunnel, UDP 4789</text>
+  <text x="480" y="382" text-anchor="middle" font-size="13" fill="#57606a">routed over the spines</text>
+
+  <!-- shared BGP note -->
+  <text x="480" y="112" text-anchor="middle" font-size="13" fill="#57606a">eBGP sessions carry the IPv4 underlay</text>
+  <text x="480" y="130" text-anchor="middle" font-size="13" fill="#57606a">and the EVPN overlay (same sessions)</text>
+
+  <!-- spines -->
+  <g>
+    <rect x="120" y="70" width="260" height="80" rx="12" fill="#ffffff" stroke="#c9c9c0" stroke-width="2"/>
+    <text x="250" y="102" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">spine1</text>
+    <text x="250" y="128" text-anchor="middle" font-size="14" fill="#57606a">AS 65000 · lo 10.0.0.1</text>
+    <rect x="580" y="70" width="260" height="80" rx="12" fill="#ffffff" stroke="#c9c9c0" stroke-width="2"/>
+    <text x="710" y="102" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">spine2</text>
+    <text x="710" y="128" text-anchor="middle" font-size="14" fill="#57606a">AS 65000 · lo 10.0.0.2</text>
+  </g>
+
+  <!-- leaves -->
+  <g>
+    <rect x="120" y="300" width="260" height="80" rx="12" fill="#e6effa" stroke="#2f6fd0" stroke-width="2.5"/>
+    <text x="250" y="332" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">leaf1 · VTEP</text>
+    <text x="250" y="358" text-anchor="middle" font-size="14" fill="#57606a">AS 65101 · lo 10.0.0.11</text>
+    <rect x="580" y="300" width="260" height="80" rx="12" fill="#e6effa" stroke="#2f6fd0" stroke-width="2.5"/>
+    <text x="710" y="332" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">leaf2 · VTEP</text>
+    <text x="710" y="358" text-anchor="middle" font-size="14" fill="#57606a">AS 65102 · lo 10.0.0.12</text>
+  </g>
+
+  <!-- hosts -->
+  <g>
+    <rect x="120" y="500" width="260" height="80" rx="12" fill="#ffffff" stroke="#c9c9c0" stroke-width="2"/>
+    <text x="250" y="532" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">host1</text>
+    <text x="250" y="558" text-anchor="middle" font-size="14" fill="#57606a">192.168.100.11/24</text>
+    <rect x="580" y="500" width="260" height="80" rx="12" fill="#ffffff" stroke="#c9c9c0" stroke-width="2"/>
+    <text x="710" y="532" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">host2</text>
+    <text x="710" y="558" text-anchor="middle" font-size="14" fill="#57606a">192.168.100.12/24</text>
+  </g>
+
+  <!-- interface labels: spine side (below spines) -->
+  <g font-size="12" fill="#1f2328" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="4">
+    <text x="190" y="170" text-anchor="end">eth1</text>
+    <text x="310" y="170" text-anchor="start">eth2</text>
+    <text x="650" y="170" text-anchor="end">eth1</text>
+    <text x="770" y="170" text-anchor="start">eth2</text>
+    <!-- leaf side (above leaves) -->
+    <text x="190" y="288" text-anchor="end">eth1</text>
+    <text x="310" y="288" text-anchor="start">eth2</text>
+    <text x="650" y="288" text-anchor="end">eth1</text>
+    <text x="770" y="288" text-anchor="start">eth2</text>
+    <!-- leaf-host -->
+    <text x="262" y="402" text-anchor="start">eth3</text>
+    <text x="262" y="490" text-anchor="start">eth1</text>
+    <text x="722" y="402" text-anchor="start">eth3</text>
+    <text x="722" y="490" text-anchor="start">eth1</text>
+  </g>
+</svg>

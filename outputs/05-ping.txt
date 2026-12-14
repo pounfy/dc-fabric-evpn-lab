@@ -1,0 +1,8 @@
+PING 192.168.100.12 (192.168.100.12): 56 data bytes
+64 bytes from 192.168.100.12: seq=0 ttl=64 time=0.217 ms
+64 bytes from 192.168.100.12: seq=1 ttl=64 time=0.243 ms
+64 bytes from 192.168.100.12: seq=2 ttl=64 time=0.324 ms
+
+--- 192.168.100.12 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.217/0.261/0.324 ms

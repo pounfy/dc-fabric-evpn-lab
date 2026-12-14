@@ -1,0 +1,5 @@
+Number of MACs (local and remote) known for this VNI: 2
+Flags: N=sync-neighs, I=local-inactive, P=peer-active, X=peer-proxy
+MAC               Type   Flags Intf/Remote ES/VTEP            VLAN  Seq #'s
+aa:c1:ab:0e:6b:53 local        eth3                                 0/0
+aa:c1:ab:3a:54:bc remote       10.0.0.12                            0/0

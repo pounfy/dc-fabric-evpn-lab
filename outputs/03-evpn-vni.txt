@@ -1,0 +1,2 @@
+VNI        Type VxLAN IF              # MACs   # ARPs   # Remote VTEPs  Tenant VRF                           
+100        L2   vxlan100              2        0        1               default                              

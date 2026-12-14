@@ -1,0 +1,6 @@
+Routing entry for 10.0.0.12/32
+  Known via "bgp", distance 20, metric 0, best
+  Last update 00:02:52 ago
+  * fe80::a8c1:abff:fe99:46c6, via eth2, weight 1
+  * fe80::a8c1:abff:fede:7e02, via eth1, weight 1
+

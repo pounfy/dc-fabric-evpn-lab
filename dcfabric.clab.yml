@@ -1,0 +1,43 @@
+name: dcfabric
+topology:
+  defaults:
+    kind: linux
+    image: quay.io/frrouting/frr:10.2.1
+  nodes:
+    spine1:
+      binds: [configs/daemons:/etc/frr/daemons, configs/spine1/frr.conf:/etc/frr/frr.conf]
+    spine2:
+      binds: [configs/daemons:/etc/frr/daemons, configs/spine2/frr.conf:/etc/frr/frr.conf]
+    leaf1:
+      binds: [configs/daemons:/etc/frr/daemons, configs/leaf1/frr.conf:/etc/frr/frr.conf]
+      exec:
+        - ip link add br100 type bridge
+        - ip link add vxlan100 type vxlan id 100 dstport 4789 local 10.0.0.11 nolearning
+        - ip link set vxlan100 master br100
+        - ip link set eth3 master br100
+        - ip link set br100 up
+        - ip link set vxlan100 up
+    leaf2:
+      binds: [configs/daemons:/etc/frr/daemons, configs/leaf2/frr.conf:/etc/frr/frr.conf]
+      exec:
+        - ip link add br100 type bridge
+        - ip link add vxlan100 type vxlan id 100 dstport 4789 local 10.0.0.12 nolearning
+        - ip link set vxlan100 master br100
+        - ip link set eth3 master br100
+        - ip link set br100 up
+        - ip link set vxlan100 up
+    host1:
+      image: alpine:3.20
+      cmd: tail -f /dev/null
+      exec: [ip addr add 192.168.100.11/24 dev eth1]
+    host2:
+      image: alpine:3.20
+      cmd: tail -f /dev/null
+      exec: [ip addr add 192.168.100.12/24 dev eth1]
+  links:
+    - endpoints: [spine1:eth1, leaf1:eth1]
+    - endpoints: [spine1:eth2, leaf2:eth1]
+    - endpoints: [spine2:eth1, leaf1:eth2]
+    - endpoints: [spine2:eth2, leaf2:eth2]
+    - endpoints: [leaf1:eth3, host1:eth1]
+    - endpoints: [leaf2:eth3, host2:eth1]
